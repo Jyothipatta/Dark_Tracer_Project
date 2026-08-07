@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Service Provider</title>
+<link href="https://fonts.googleapis.com/css?family=Russo+One" rel="stylesheet">
+<style>
+    body{
+      /*background: url("{% static 'bg.jpg' %}");
+      /*background: linear-gradient(skyblue,blue);*/
+      background-image: url("https://anyrun.uk/img/bg.png?cbh=5858641fe0839de818ff8d7c43b831db");
+	background-size:cover;
+	font-family: 'Russo One', sans-serif;
+	background-color: #000000;
+    }
+    h1{
+    color:white;
+    }
+.topnav {
+  overflow: hidden;
+  background-color: rgb(14, 53, 172);
+}
+
+.topnav a {
+  float: left;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.topnav a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+.topnav a.active {
+  background-color: #ebe6f1;
+  color: white;
+}
+.style1 {color: #29bfd9}
+</style>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"></head>
+<body>
+
+<h1 align="center" class="style1">Dark-TRACER : Early Detection Framework for Malware Activity Based on Anomalous Spatiotemporal Patterns</h1>
+
+<div  class="topnav">
+  <a href="{% url 'View_Remote_Users' %}">View All Remote Users</a>
+
+    <a href="{% url 'train_model' %}">Accuracy Metrics</a>
+      
+    <a href="{% url 'charts1' 'line' %}"> Statistical Accuracy Report for Models </a>
+    <a  href="{% url 'Predict_Malware_Detection_Type_Details' %}">Malware and Legitimate Activity Prediction history</a>
+    <a href="{% url 'Find_Malware_Detection_Type_Ratio' %}">Detection Type Prediction Ratios </a>
+    <a href="{% url 'Download_Predicted_DataSets' %}">Download Prediction Results </a>
+    
+    
+    <a href="{% url 'login'  %}">Logout</a>
+</div>
+
+
+
+<div class="mainholder">
+{% block researchblock %}
+{% endblock %}
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{% extends 'RUser/design.html' %}
+{% block userblock %}
+
+
+
+<link rel="icon" href="images/icon.png" type="image/x-icon" />
+
+	<link href="https://fonts.googleapis.com/css?family=Lobster" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Righteous" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Fredoka+One" rel="stylesheet">
+
+
+
+		<style>
+			body {background-color:#000000;}
+			.container-fluid {padding:50px;}
+			.container{background-color:white;padding:50px;   }
+			#title{font-family: 'Fredoka One', cursive;
+}
+			.text-uppercase{
+			font-family: 'Righteous', cursive;
+
+			}
+			.tweettext{
+
+    border: 2px solid rgb(6, 2, 2);
+    width: 904px;
+    height: 202px;
+    overflow: scroll;
+    background-color:;
+}
+		.style1 {
+	color: #1daed2;
+	font-weight: bold;
+}
+.style6 {
+	font-size: 24px;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+        .style7 {
+	color: #FFFFFF;
+	font-weight: bold;
+}
+        .style8 {color: #101008}
+        .style10 {color: #101008; font-weight: bold; }
+        .style12 {color: #FFFFFF; }
+        </style>
+
+	<body>
+	<div class="container-fluid">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-md-5">
+
+                   <form role="form" method="POST" >
+						{% csrf_token %}
+						<fieldset>
+							<p class="text-uppercase pull-center style1">Prediction Page </p>
+                            <hr>
+
+                                {% csrf_token %}
+                                <table width="568" align="center">
+                                  <tr>
+                                    <td height="44" bgcolor="#5ec7e1"><span class="style10">Enter url</span></td>
+                                    <td><textarea name="url" cols="30" rows="10"></textarea></td>
+                                  </tr>
+                                  <tr>
+                                    <td height="44" bgcolor="#5ec7e1"><span class="style10">Enter url_length</span></td>
+                                    <td><input type="text" name="length_url"></td>
+                                  </tr>
+                                  <tr>
+                                    <td height="44" bgcolor="#5ec7e1"><span class="style10">Enter Hostname</span></td>
+                                    <td><input type="text" name="length_hostname"></td>
+                                  </tr>
+                                  
+                                  <tr>
+                                    
+                                    <td width="269" style="padding-left: 300px; margin-top: 10px;" ><input style="padding: 10px;" name="submit" type="submit" class="style1" value="Predict"></td>
+                                  </tr>
+                                </table>
+					 </fieldset>
+				  </form>
+
+
+ 					<form role="form" method="POST" >
+						{% csrf_token %}
+						<fieldset>
+
+                            <hr>
+                       <table width="806" height="84" border="2 " align="center" bordercolor="black">
+                             <tr>
+
+                               <td width="493" bgcolor="#5ec7e1"><div align="center"><span class="style8 style6"><span class="style12">Detection and   Prediction Type</span></span> <span class="style7">::</span> </div></td>
+                               <td width="289" bgcolor="#5ec7e1"><div align="center" class="style10">{{objs}}</div></td>
+                      </tr>
+                      </table>
+
+						</fieldset>
+					</form>
+				</div>
+
+				<div class="col-md-2">
+					<!-------null------>
+				</div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+    <tr>
